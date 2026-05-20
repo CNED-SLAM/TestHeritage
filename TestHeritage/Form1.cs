@@ -1,0 +1,63 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Windows.Forms;
+
+namespace TestHeritage
+{
+    public partial class Form1 : Form
+    {
+        private List<Diffusion> lesDiffusions = new List<Diffusion>();
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void RestrictionAjout()
+        {
+            lblRecette.Visible = rdbFilm.Checked;
+            txtRecette.Visible = rdbFilm.Checked;
+            lblNbEpisodes.Visible = !rdbFilm.Checked;
+            txtNbEpisodes.Visible = !rdbFilm.Checked;
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            RestrictionAjout();
+        }
+
+        private void rdbFilm_CheckedChanged(object sender, EventArgs e)
+        {
+            RestrictionAjout();
+        }
+
+        private void rdbSerie_CheckedChanged(object sender, EventArgs e)
+        {
+            RestrictionAjout();
+        }
+
+        private void btnAjouter_Click(object sender, EventArgs e)
+        {
+            Diffusion uneDiffusion;
+            if (rdbFilm.Checked)
+            {
+                uneDiffusion = new Film(txtTitre.Text, int.Parse(txtAnnee.Text), int.Parse(txtRecette.Text));
+            }
+            else
+            {
+                uneDiffusion = new Serie(txtTitre.Text, int.Parse(txtAnnee.Text), int.Parse(txtNbEpisodes.Text));
+            }
+            lesDiffusions.Add(uneDiffusion);
+            MajLstDiffusion();
+        }
+
+        private void MajLstDiffusion()
+        {
+            lstDiffusion.Items.Clear();
+            foreach (Diffusion uneDiffusion in lesDiffusions)
+            {
+                lstDiffusion.Items.Add(uneDiffusion.getInfos());
+            }
+        }
+    }
+}
