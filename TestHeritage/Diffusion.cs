@@ -2,6 +2,7 @@
 
 namespace TestHeritage
 {
+    [SerializableAttribute]
     public abstract class Diffusion
     {
         protected String titre;
@@ -25,6 +26,7 @@ namespace TestHeritage
         public abstract String getInfos();
     }
 
+    [SerializableAttribute]
     public class Film : Diffusion
     {
         private int recette;
@@ -45,6 +47,7 @@ namespace TestHeritage
         }
     }
 
+    [SerializableAttribute]
     public class Serie : Diffusion
     {
         private int nbEpisodes;

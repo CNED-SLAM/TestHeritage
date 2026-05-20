@@ -7,6 +7,7 @@ namespace TestHeritage
     public partial class Form1 : Form
     {
         private List<Diffusion> lesDiffusions = new List<Diffusion>();
+        private String nomFic = "sauvdiffusions";
 
         public Form1()
         {
@@ -24,6 +25,12 @@ namespace TestHeritage
         private void Form1_Load(object sender, EventArgs e)
         {
             RestrictionAjout();
+            Object obj = Serialise.Recup(nomFic);
+            if (obj != null)
+            {
+                lesDiffusions = (List<Diffusion>)obj;
+                MajLstDiffusion();
+            }
         }
 
         private void rdbFilm_CheckedChanged(object sender, EventArgs e)
@@ -58,6 +65,7 @@ namespace TestHeritage
             {
                 lstDiffusion.Items.Add(uneDiffusion.getInfos());
             }
+            Serialise.Sauve(nomFic, lesDiffusions);
         }
     }
 }
