@@ -3,7 +3,7 @@
 namespace TestHeritage
 {
     [SerializableAttribute]
-    public abstract class Diffusion
+    public abstract class Diffusion : IComparable
     {
         protected String titre;
         protected int annee;
@@ -23,7 +23,10 @@ namespace TestHeritage
             return this.annee;
         }
 
-        public abstract String getInfos();
+        public int CompareTo(object obj)
+        {
+            return titre.CompareTo(((Diffusion)obj).titre);
+        }
     }
 
     [SerializableAttribute]
@@ -36,7 +39,7 @@ namespace TestHeritage
             this.recette = recette;
         }
 
-        public override string getInfos()
+        public override string ToString()
         {
             return base.annee + " " + base.titre + " (recette = " + this.recette + ")";
         }
@@ -57,7 +60,7 @@ namespace TestHeritage
             this.nbEpisodes = nbEpisodes;
         }
 
-        public override string getInfos()
+        public override string ToString()
         {
             return base.annee + " " + base.titre + " (nb épisodes = " + this.nbEpisodes + ")";
         }

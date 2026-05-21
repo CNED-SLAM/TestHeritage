@@ -60,10 +60,11 @@ namespace TestHeritage
 
         private void MajLstDiffusion()
         {
+            lesDiffusions.Sort();
             lstDiffusion.Items.Clear();
             foreach (Diffusion uneDiffusion in lesDiffusions)
             {
-                lstDiffusion.Items.Add(uneDiffusion.getInfos());
+                lstDiffusion.Items.Add(uneDiffusion.ToString());
             }
             Serialise.Sauve(nomFic, lesDiffusions);
         }
