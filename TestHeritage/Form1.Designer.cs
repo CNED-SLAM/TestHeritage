@@ -40,6 +40,7 @@
             this.txtNbEpisodes = new System.Windows.Forms.TextBox();
             this.btnAjouter = new System.Windows.Forms.Button();
             this.lstDiffusion = new System.Windows.Forms.ListBox();
+            this.btnSupprimer = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // rdbFilm
@@ -148,11 +149,22 @@
             this.lstDiffusion.Size = new System.Drawing.Size(220, 212);
             this.lstDiffusion.TabIndex = 11;
             // 
+            // btnSupprimer
+            // 
+            this.btnSupprimer.Location = new System.Drawing.Point(15, 391);
+            this.btnSupprimer.Name = "btnSupprimer";
+            this.btnSupprimer.Size = new System.Drawing.Size(220, 23);
+            this.btnSupprimer.TabIndex = 12;
+            this.btnSupprimer.Text = "supprimer";
+            this.btnSupprimer.UseVisualStyleBackColor = true;
+            this.btnSupprimer.Click += new System.EventHandler(this.btnSupprimer_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(245, 397);
+            this.ClientSize = new System.Drawing.Size(245, 422);
+            this.Controls.Add(this.btnSupprimer);
             this.Controls.Add(this.lstDiffusion);
             this.Controls.Add(this.btnAjouter);
             this.Controls.Add(this.txtNbEpisodes);
@@ -187,6 +199,7 @@
         private System.Windows.Forms.TextBox txtNbEpisodes;
         private System.Windows.Forms.Button btnAjouter;
         private System.Windows.Forms.ListBox lstDiffusion;
+        private System.Windows.Forms.Button btnSupprimer;
     }
 }
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Windows.Forms;
 
 namespace TestHeritage
@@ -61,12 +62,21 @@ namespace TestHeritage
         private void MajLstDiffusion()
         {
             lesDiffusions.Sort();
-            lstDiffusion.Items.Clear();
-            foreach (Diffusion uneDiffusion in lesDiffusions)
-            {
-                lstDiffusion.Items.Add(uneDiffusion.ToString());
-            }
+            BindingList<Diffusion> bdlDiffusion = new BindingList<Diffusion>(lesDiffusions);
+            lstDiffusion.DataSource = bdlDiffusion;
             Serialise.Sauve(nomFic, lesDiffusions);
+        }
+
+        private void btnSupprimer_Click(object sender, EventArgs e)
+        {
+            if (lstDiffusion.SelectedIndex != -1)
+            {
+                if (MessageBox.Show("Voulez-vous vraiment supprimer cette diffusion ?", "Confirmation", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                {
+                    lesDiffusions.RemoveAt(lstDiffusion.SelectedIndex);
+                    MajLstDiffusion();
+                }
+            }
         }
     }
 }
