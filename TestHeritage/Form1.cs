@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace TestHeritage
@@ -77,6 +78,32 @@ namespace TestHeritage
                     MajLstDiffusion();
                 }
             }
+        }
+
+        private void lstDiffusion_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            // Draw the background of the ListBox control for each item.
+            e.DrawBackground();
+            // récupérer la diffusion correspondante
+            Diffusion laDiffusion = lesDiffusions[e.Index];
+            // récupérer la couleur du bouton radio correspond
+            Color couleur;
+            if (laDiffusion is Film)
+            {
+                couleur = rdbFilm.ForeColor;
+            }
+            else
+            {
+                couleur = rdbSerie.ForeColor;
+            }
+            // définir la couleur du pinceau
+            Brush myBrush = new SolidBrush(couleur);
+            // Draw the current item text based on the current Font 
+            // and the custom brush settings.
+            e.Graphics.DrawString(lstDiffusion.Items[e.Index].ToString(),
+                e.Font, myBrush, e.Bounds, StringFormat.GenericDefault);
+            // If the ListBox has focus, draw a focus rectangle around the selected item.
+            e.DrawFocusRectangle();
         }
     }
 }

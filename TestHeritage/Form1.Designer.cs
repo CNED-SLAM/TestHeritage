@@ -46,6 +46,7 @@
             // rdbFilm
             // 
             this.rdbFilm.AutoSize = true;
+            this.rdbFilm.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.rdbFilm.Location = new System.Drawing.Point(13, 13);
             this.rdbFilm.Name = "rdbFilm";
             this.rdbFilm.Size = new System.Drawing.Size(40, 17);
@@ -58,6 +59,7 @@
             // rdbSerie
             // 
             this.rdbSerie.AutoSize = true;
+            this.rdbSerie.ForeColor = System.Drawing.Color.Blue;
             this.rdbSerie.Location = new System.Drawing.Point(60, 13);
             this.rdbSerie.Name = "rdbSerie";
             this.rdbSerie.Size = new System.Drawing.Size(47, 17);
@@ -143,11 +145,13 @@
             // 
             // lstDiffusion
             // 
+            this.lstDiffusion.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.lstDiffusion.FormattingEnabled = true;
             this.lstDiffusion.Location = new System.Drawing.Point(15, 173);
             this.lstDiffusion.Name = "lstDiffusion";
             this.lstDiffusion.Size = new System.Drawing.Size(220, 212);
             this.lstDiffusion.TabIndex = 11;
+            this.lstDiffusion.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.lstDiffusion_DrawItem);
             // 
             // btnSupprimer
             // 
